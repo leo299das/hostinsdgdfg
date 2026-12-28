@@ -4,7 +4,7 @@
 @section('content')
 @php $comingSoon = \App\Models\Setting::getValue('coming_soon_mode', '1') === '1'; @endphp
 <section class="hero">
-  <img src="{{ asset('images/it-datacenter-wide.jpg') }}" alt="Enterprise datacenter corridor" class="hero-bg">
+  <img src="{{ asset('images/it-datacenter-wide.webp') }}" alt="Enterprise datacenter corridor" class="hero-bg" width="1200" height="800" fetchpriority="high" decoding="async">
   <div class="hero-scrim"></div>
   <canvas id="mx-hero-canvas" aria-hidden="true"></canvas>
   <div class="container hero-grid">
@@ -29,9 +29,9 @@
     </div>
 
     <div class="hero-visual reveal d-2">
-      <div class="hv-img tall"><img src="{{ asset('images/datacenter-corridor.jpg') }}" alt="Mine X datacenter corridor"></div>
-      <div class="hv-img"><img src="{{ asset('images/hardware-macro.jpg') }}" alt="High-density server heatsink"></div>
-      <div class="hv-img"><img src="{{ asset('images/cpu-processor.jpg') }}" alt="AMD processor hardware"></div>
+      <div class="hv-img tall"><img src="{{ asset('images/datacenter-corridor.webp') }}" alt="Mine X datacenter corridor" width="900" height="506" fetchpriority="high" decoding="async"></div>
+      <div class="hv-img"><img src="{{ asset('images/hardware-macro.webp') }}" alt="High-density server heatsink" width="800" height="1200" decoding="async"></div>
+      <div class="hv-img"><img src="{{ asset('images/cpu-processor.webp') }}" alt="AMD processor hardware" width="760" height="506" fetchpriority="high" decoding="async"></div>
     </div>
   </div>
 </section>
@@ -59,13 +59,14 @@
     </div>
     <div class="grid-3">
       @foreach($categories as $cat)
+        @php $catWebp = preg_replace('/\.jpe?g$/i', '.webp', $cat->image ?: 'images/server-racks-dark.jpg'); @endphp
         <div class="card reveal">
-          <div class="card-img"><img src="{{ asset($cat->image ?: 'images/server-racks-dark.jpg') }}" alt="{{ $cat->name }}"></div>
+          <div class="card-img"><img src="{{ asset($catWebp) }}" alt="{{ $cat->name }}" width="760" height="506" loading="lazy" decoding="async"></div>
           <div class="card-pad">
             <span class="badge badge-outline-red" style="margin-bottom:0.7rem;">{{ strtoupper($cat->type) }}</span>
             <h3 style="font-family:var(--head);font-size:1.3rem;color:var(--black);margin-bottom:0.45rem;">{{ $cat->name }}</h3>
             <p style="font-size:0.9rem;color:var(--muted);margin-bottom:1.25rem;">{{ $cat->description }}</p>
-            <a href="{{ $cat->type === 'vps' ? route('vps') : route('minecraft') }}" class="btn btn-outline btn-sm" style="width:100%;">Explore Plans <i class="fa-solid fa-arrow-right"></i></a>
+            <a href="{{ $cat->type === 'vps' ? route('vps') : route('minecraft') }}" class="btn btn-outline btn-sm" style="width:100%;">Explore {{ $cat->name }} <i class="fa-solid fa-arrow-right"></i></a>
           </div>
         </div>
       @endforeach
@@ -82,9 +83,10 @@
     </div>
     <div class="grid-3">
       @foreach($featuredPlans as $plan)
+        @php $planWebp = preg_replace('/\.jpe?g$/i', '.webp', $plan->image ?: 'images/server-racks-dark.jpg'); @endphp
         <div class="plan-card {{ $plan->is_featured ? 'featured' : '' }} reveal">
           <div class="plan-top-img">
-            <img src="{{ asset($plan->image ?: 'images/server-racks-dark.jpg') }}" alt="{{ $plan->name }}">
+            <img src="{{ asset($planWebp) }}" alt="{{ $plan->name }}" width="760" height="506" loading="lazy" decoding="async">
             @if($plan->badge)<span class="badge badge-red">{{ $plan->badge }}</span>@endif
           </div>
           <div class="plan-card-body">
@@ -114,23 +116,23 @@
     </div>
     <div class="mosaic">
       <div class="mosaic-item reveal" style="grid-column:span 7;min-height:330px;">
-        <img src="{{ asset('images/server-racks-dark.jpg') }}" alt="Redundant server racks">
+        <img src="{{ asset('images/server-racks-dark.webp') }}" alt="Redundant server racks" width="900" height="505" loading="lazy" decoding="async">
         <div class="mosaic-cap"><small>Datacenter Architecture</small><strong>High-Density Rack Corridors</strong></div>
       </div>
       <div class="mosaic-item reveal d-1" style="grid-column:span 5;min-height:330px;">
-        <img src="{{ asset('images/it-cloud-engineer.jpg') }}" alt="Cloud infrastructure engineer">
+        <img src="{{ asset('images/it-cloud-engineer.webp') }}" alt="Cloud infrastructure engineer" width="760" height="506" loading="lazy" decoding="async">
         <div class="mosaic-cap"><small>Manual Provisioning</small><strong>Verified by Engineers</strong></div>
       </div>
       <div class="mosaic-item reveal" style="grid-column:span 4;">
-        <img src="{{ asset('images/motherboard-red.jpg') }}" alt="Server motherboard closeup">
+        <img src="{{ asset('images/motherboard-red.webp') }}" alt="Server motherboard closeup" width="760" height="570" loading="lazy" decoding="async">
         <div class="mosaic-cap"><small>Compute</small><strong>AMD High-Clock Cores</strong></div>
       </div>
       <div class="mosaic-item reveal d-1" style="grid-column:span 4;">
-        <img src="{{ asset('images/it-support-team.jpg') }}" alt="IT support operations team">
+        <img src="{{ asset('images/it-support-team.webp') }}" alt="IT support operations team" width="760" height="506" loading="lazy" decoding="async">
         <div class="mosaic-cap"><small>Support Desk</small><strong>Dedicated Ticket System</strong></div>
       </div>
       <div class="mosaic-item reveal d-2" style="grid-column:span 4;">
-        <img src="{{ asset('images/cyber-security.jpg') }}" alt="Network security mitigation">
+        <img src="{{ asset('images/cyber-security.webp') }}" alt="Network security mitigation" width="760" height="506" loading="lazy" decoding="async">
         <div class="mosaic-cap"><small>Security</small><strong>Always-On DDoS Filtering</strong></div>
       </div>
     </div>

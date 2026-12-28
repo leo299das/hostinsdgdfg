@@ -97,15 +97,33 @@ chmod -R 775 "${APP_DIR}/storage" "${APP_DIR}/bootstrap/cache"
 cat > /etc/nginx/sites-available/minexhosting <<EOF
 server {
     listen ${PORT};
-    server_name ${DOMAIN} www.${DOMAIN} _;
+    listen [::]:${PORT};
+    server_name ${DOMAIN} www.${DOMAIN};
     root ${APP_DIR}/public;
 
-    add_header X-Frame-Options "SAMEORIGIN";
-    add_header X-Content-Type-Options "nosniff";
+    add_header X-Frame-Options "SAMEORIGIN" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+    add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+    add_header Cross-Origin-Opener-Policy "same-origin-allow-popups" always;
+
+    gzip on;
+    gzip_vary on;
+    gzip_proxied any;
+    gzip_comp_level 6;
+    gzip_min_length 256;
+    gzip_types text/plain text/css text/xml application/json application/javascript application/xml+rss image/svg+xml font/woff2;
 
     index index.php;
     charset utf-8;
     client_max_body_size 10M;
+
+    location ~* \.(css|js|webp|png|jpg|jpeg|gif|ico|svg|woff|woff2|ttf)$ {
+        expires 1y;
+        add_header Cache-Control "public, immutable";
+        access_log off;
+        try_files \$uri =404;
+    }
 
     location / {
         try_files \$uri \$uri/ /index.php?\$query_string;
@@ -120,6 +138,8 @@ server {
         fastcgi_pass unix:/var/run/php/php${PHP_VER}-fpm.sock;
         fastcgi_param SCRIPT_FILENAME \$realpath_root\$fastcgi_script_name;
         include fastcgi_params;
+        fastcgi_buffers 16 16k;
+        fastcgi_buffer_size 32k;
         fastcgi_hide_header X-Powered-By;
     }
 

@@ -33,9 +33,13 @@
   <link rel="icon" type="image/png" href="{{ asset('images/minex-logo.png') }}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="{{ asset('css/minex.css') }}?v=4">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  </noscript>
+  <link rel="stylesheet" href="{{ asset('css/minex.css') }}?v=5">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9324220357169357" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -56,7 +60,7 @@
   <header class="navbar">
     <div class="container nav-inner">
       <a href="{{ route('home') }}" class="brand">
-        <img src="{{ asset('images/minex-logo.png') }}" alt="Mine X Hosting">
+        <img src="{{ asset('images/minex-logo.webp') }}" alt="Mine X Hosting" width="42" height="42" decoding="async">
         <span class="brand-text"><strong>MINE <span>X</span> HOSTING</strong><small>Cloud Infrastructure</small></span>
       </a>
 
@@ -92,7 +96,7 @@
 
   <div id="mobile-drawer" class="mobile-drawer">
     <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:1rem;border-bottom:1px solid var(--line);margin-bottom:0.5rem;">
-      <a href="{{ route('home') }}" class="brand"><img src="{{ asset('images/minex-logo.png') }}" alt="Mine X"><span class="brand-text"><strong>MINE <span>X</span> HOSTING</strong></span></a>
+      <a href="{{ route('home') }}" class="brand"><img src="{{ asset('images/minex-logo.webp') }}" alt="Mine X" width="42" height="42" decoding="async"><span class="brand-text"><strong>MINE <span>X</span> HOSTING</strong></span></a>
       <button id="menu-close" class="hamburger" style="display:inline-flex;" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
     </div>
     <a href="{{ route('home') }}" class="m-item">Home <i class="fa-solid fa-chevron-right"></i></a>
@@ -127,14 +131,14 @@
       <div class="footer-grid">
         <div>
           <a href="{{ route('home') }}" class="brand">
-            <img src="{{ asset('images/minex-logo.png') }}" alt="Mine X Hosting">
+            <img src="{{ asset('images/minex-logo.webp') }}" alt="Mine X Hosting" width="42" height="42" decoding="async">
             <span class="brand-text"><strong style="color:#fff;">MINE <span>X</span> HOSTING</strong><small style="color:rgba(255,255,255,0.5);">Cloud Infrastructure</small></span>
           </a>
           <p style="color:rgba(255,255,255,0.62);font-size:0.88rem;margin-top:1rem;max-width:300px;">Enterprise-grade Minecraft &amp; KVM Cloud VPS hosting backed by manual Pterodactyl provisioning, automated billing, and 24/7 ticket support.</p>
         </div>
-        <div><h5>Products</h5><ul><li><a href="{{ route('minecraft') }}">Minecraft Budget</a></li><li><a href="{{ route('minecraft') }}#amd">AMD Performance</a></li><li><a href="{{ route('vps') }}">KVM Cloud VPS</a></li><li><a href="{{ route('cart.index') }}">Order Cart</a></li></ul></div>
-        <div><h5>Client Area</h5><ul><li><a href="{{ route('dashboard') }}">Dashboard</a></li><li><a href="{{ route('dashboard.services') }}">My Services</a></li><li><a href="{{ route('dashboard.invoices') }}">Invoices</a></li><li><a href="{{ route('tickets.index') }}">Support Tickets</a></li></ul></div>
-        <div><h5>Company</h5><ul><li><a href="{{ route('creators') }}">Creator Engagement</a></li><li><a href="{{ route('infrastructure') }}">Infrastructure</a></li><li><a href="{{ route('about') }}">About Us</a></li><li><a href="{{ route('refund') }}">Terms &amp; Refund</a></li><li><a href="https://discord.gg/arsJRs8GpW" target="_blank" rel="noopener noreferrer">Discord Community</a></li></ul></div>
+        <div><h2 class="footer-h">Products</h2><ul><li><a href="{{ route('minecraft') }}">Minecraft Budget</a></li><li><a href="{{ route('minecraft') }}#amd">AMD Performance</a></li><li><a href="{{ route('vps') }}">KVM Cloud VPS</a></li><li><a href="{{ route('cart.index') }}">Order Cart</a></li></ul></div>
+        <div><h2 class="footer-h">Client Area</h2><ul><li><a href="{{ route('dashboard') }}">Dashboard</a></li><li><a href="{{ route('dashboard.services') }}">My Services</a></li><li><a href="{{ route('dashboard.invoices') }}">Invoices</a></li><li><a href="{{ route('tickets.index') }}">Support Tickets</a></li></ul></div>
+        <div><h2 class="footer-h">Company</h2><ul><li><a href="{{ route('creators') }}">Creator Engagement</a></li><li><a href="{{ route('infrastructure') }}">Infrastructure</a></li><li><a href="{{ route('about') }}">About Us</a></li><li><a href="{{ route('refund') }}">Terms &amp; Refund</a></li><li><a href="https://discord.gg/arsJRs8GpW" target="_blank" rel="noopener noreferrer">Discord Community</a></li></ul></div>
       </div>
       <div class="footer-bottom">
         <span>&copy; {{ date('Y') }} Mine X Hosting. All rights reserved. Minecraft is a trademark of Mojang AB.</span>
@@ -143,6 +147,6 @@
     </div>
   </footer>
   @include('partials.xylee')
-  <script src="{{ asset('js/minex.js') }}?v=4"></script>
+  <script src="{{ asset('js/minex.js') }}?v=5" defer></script>
 </body>
 </html>

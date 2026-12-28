@@ -1,0 +1,12 @@
+# Mine X Hosting
+
+> Enterprise Minecraft Budget, AMD Performance, and KVM Cloud VPS hosting platform with manual Pterodactyl provisioning, FamPay UPI billing, and 24/7 ticket support. Currently in Coming Soon pre-launch mode with an open Creator Engagement program.
+
+## Key Pages
+- [Home](https://www.minexhosting.com/): Overview, catalog, pre-launch status, and Creator Engagement program.
+- [Minecraft Hosting](https://www.minexhosting.com/minecraft): Budget & AMD Performance plans, videos, and supported server software (Paper, Purpur, Forge, Fabric, Bedrock).
+- [KVM Cloud VPS](https://www.minexhosting.com/vps): Full root SSH virtual servers with Gen4 NVMe and DDoS mitigation.
+- [Creator Engagement & Waitlist](https://www.minexhosting.com/creators): Apply as a YouTuber/streamer partner or join the early-access launch waitlist.
+- [Infrastructure](https://www.minexhosting.com/infrastructure): Hardware specs and global regions (Mumbai, Singapore, Frankfurt, Virginia).
+- [Terms of Service & 7-Hour Refund Policy](https://www.minexhosting.com/refund-policy): Acceptable use rules and 7-hour provider-side refund window.
+- [Support](https://www.minexhosting.com/support): Ticket portal, FAQs, contact form, and Discord support.

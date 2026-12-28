@@ -1,6 +1,6 @@
 <!-- XYLEE AI ASSISTANT WIDGET (White / Red / Black IT Theme) -->
 <button type="button" id="xylee-fab" class="xylee-fab" aria-label="Chat with Xylee AI">
-  <img src="{{ asset('images/minex-logo.png') }}" alt="Xylee AI">
+  <img src="{{ asset('images/minex-logo.webp') }}" alt="Xylee AI" width="36" height="36" decoding="async">
   <span class="xylee-fab-label">Ask <strong>Xylee</strong></span>
   <span class="xylee-dot" aria-hidden="true"></span>
 </button>
@@ -8,7 +8,7 @@
 <div id="xylee-window" class="xylee-window" aria-hidden="true">
   <div class="xylee-head">
     <div style="display:flex;align-items:center;gap:10px;">
-      <img src="{{ asset('images/minex-logo.png') }}" alt="Xylee" style="width:36px;height:36px;border-radius:8px;object-fit:contain;padding:2px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.2);">
+      <img src="{{ asset('images/minex-logo.webp') }}" alt="Xylee" width="36" height="36" decoding="async" style="width:36px;height:36px;border-radius:8px;object-fit:contain;padding:2px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.2);">
       <div>
         <strong style="display:block;font-family:var(--head);font-size:0.95rem;color:#fff;line-height:1.1;">Xylee AI</strong>
         <small style="font-family:var(--mono);font-size:0.65rem;color:rgba(255,255,255,0.68);display:flex;align-items:center;gap:5px;"><span class="pulse-red" style="width:6px;height:6px;"></span> Mine X Hosting Assistant</small>

@@ -217,7 +217,7 @@
         rafId = requestAnimationFrame(draw);
       };
       draw();
-      window.addEventListener('beforeunload', () => { if (rafId) cancelAnimationFrame(rafId); });
+      window.addEventListener('pagehide', () => { if (rafId) cancelAnimationFrame(rafId); });
     }
 
     // Xylee AI Chatbot
