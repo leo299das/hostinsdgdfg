@@ -11,7 +11,27 @@ use App\Http\Controllers\TicketController;
 use App\Http\Controllers\XyleeController;
 use Illuminate\Support\Facades\Route;
 
-// Public Storefront & Xylee AI
+// Public Storefront, SEO Sitemap & Xylee AI
+Route::get('/sitemap.xml', function () {
+    $pages = [
+        ['url' => url('/'), 'priority' => '1.0', 'freq' => 'daily'],
+        ['url' => route('minecraft'), 'priority' => '0.9', 'freq' => 'weekly'],
+        ['url' => route('vps'), 'priority' => '0.9', 'freq' => 'weekly'],
+        ['url' => route('creators'), 'priority' => '0.8', 'freq' => 'weekly'],
+        ['url' => route('infrastructure'), 'priority' => '0.7', 'freq' => 'monthly'],
+        ['url' => route('about'), 'priority' => '0.6', 'freq' => 'monthly'],
+        ['url' => route('refund'), 'priority' => '0.6', 'freq' => 'monthly'],
+        ['url' => route('support'), 'priority' => '0.7', 'freq' => 'weekly'],
+    ];
+    $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
+    $xml .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
+    foreach ($pages as $p) {
+        $xml .= "  <url><loc>{$p['url']}</loc><lastmod>" . now()->toAtomString() . "</lastmod><changefreq>{$p['freq']}</changefreq><priority>{$p['priority']}</priority></url>\n";
+    }
+    $xml .= '</urlset>';
+    return response($xml, 200, ['Content-Type' => 'application/xml']);
+})->name('sitemap');
+
 Route::post('/xylee/chat', [XyleeController::class, 'chat'])->name('xylee.chat');
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/minecraft', [HomeController::class, 'minecraft'])->name('minecraft');

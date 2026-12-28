@@ -6,7 +6,30 @@
   <meta name="google-site-verification" content="w8bHocTXlJ2Hr2wvFvVbaHQNxNkLVBpgo9Ao3yaDVtA" />
   <title>@yield('title', 'Mine X Hosting — Enterprise Minecraft & KVM VPS Hosting')</title>
   <meta name="description" content="@yield('meta_description', 'Mine X Hosting delivers reliable Minecraft Budget, AMD Performance, and KVM Cloud VPS infrastructure with DDoS protection, e-commerce ordering, and 24/7 ticket support.')">
+  <meta name="keywords" content="Mine X Hosting, Minecraft hosting India, cheap Minecraft server, AMD Minecraft hosting, KVM VPS India, DDoS protected hosting, Pterodactyl hosting, minexhosting">
+  <meta name="robots" content="@yield('meta_robots', 'index, follow')">
+  <link rel="canonical" href="@yield('canonical', url()->current())">
+  <meta property="og:site_name" content="Mine X Hosting">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="@yield('title', 'Mine X Hosting — Enterprise Minecraft & KVM VPS Hosting')">
+  <meta property="og:description" content="@yield('meta_description', 'Mine X Hosting delivers reliable Minecraft Budget, AMD Performance, and KVM Cloud VPS infrastructure with DDoS protection and 24/7 support.')">
+  <meta property="og:url" content="@yield('canonical', url()->current())">
+  <meta property="og:image" content="{{ asset('images/minex-logo.png') }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="@yield('title', 'Mine X Hosting — Enterprise Minecraft & KVM VPS Hosting')">
+  <meta name="twitter:description" content="@yield('meta_description', 'Reliable Minecraft & KVM Cloud VPS hosting by Mine X Hosting.')">
+  <meta name="twitter:image" content="{{ asset('images/minex-logo.png') }}">
   <meta name="theme-color" content="#cc0000">
+  <script type="application/ld+json">
+  {!! json_encode([
+    '@context' => 'https://schema.org',
+    '@type' => 'Organization',
+    'name' => 'Mine X Hosting',
+    'url' => 'https://www.minexhosting.com',
+    'logo' => asset('images/minex-logo.png'),
+    'sameAs' => ['https://discord.gg/arsJRs8GpW'],
+  ], JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}
+  </script>
   <link rel="icon" type="image/png" href="{{ asset('images/minex-logo.png') }}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

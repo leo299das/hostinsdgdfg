@@ -1,2 +1,9 @@
 User-agent: *
-Disallow:
+Allow: /
+Disallow: /admin/
+Disallow: /dashboard/
+Disallow: /tickets/
+Disallow: /cart
+Disallow: /checkout
+
+Sitemap: https://www.minexhosting.com/sitemap.xml
